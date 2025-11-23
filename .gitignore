@@ -1,3 +1,10 @@
+# Move build artifacts
+build/
+.move/
+
+# Move dependencies cache
+Move.lock
+
 # Compiled Lua sources
 luac.out
 
@@ -39,3 +46,13 @@ luac.out
 *.x86_64
 *.hex
 
+# Editor artifacts
+.DS_Store
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Neovim temp files
+*.bak
