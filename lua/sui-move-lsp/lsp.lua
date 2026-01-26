@@ -82,6 +82,34 @@ function M.setup()
         if client.server_capabilities.semanticTokensProvider then
           vim.lsp.semantic_tokens.start(args.buf, client.id)
         end
+
+      end
+    end,
+  })
+
+  -- Format on save using aptos move fmt
+  vim.api.nvim_create_autocmd("BufWritePost", {
+    pattern = "*.move",
+    group = vim.api.nvim_create_augroup("MoveFormatOnSave", { clear = true }),
+    callback = function(ev)
+      local bufnr = ev.buf
+      local file_path = vim.api.nvim_buf_get_name(bufnr)
+      if file_path == "" or vim.fn.filereadable(file_path) ~= 1 then
+        return
+      end
+
+      vim.fn.system({ "aptos", "move", "fmt", "--file-path", file_path })
+      if vim.v.shell_error == 0 then
+        vim.schedule(function()
+          -- Only reload if buffer still exists and is valid
+          if vim.api.nvim_buf_is_valid(bufnr) then
+            local view = vim.fn.winsaveview()
+            vim.api.nvim_buf_call(bufnr, function()
+              vim.cmd("silent! e!")
+            end)
+            vim.fn.winrestview(view)
+          end
+        end)
       end
     end,
   })

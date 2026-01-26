@@ -148,10 +148,10 @@
 
 ;; Delimiters and special punctuation
 "::" @punctuation.delimiter
-":" @punctuation.special
-"." @operator
+":" @none
+"." @none
 "," @punctuation.delimiter
-";" @punctuation.delimiter
+";" @none
 
 ;; ============================================================================
 ;; KEYWORDS
@@ -203,3 +203,4 @@
 (hex_string_literal) @string
 (byte_string_literal) @string
 (address_literal) @number
+
